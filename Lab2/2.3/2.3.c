@@ -15,7 +15,7 @@ char* int_to_roman(int num) {
     char* symbols[] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
     
 
-    char* result = malloc(16 * sizeof(char));
+    char* result = (char*) malloc(16 * sizeof(char));
     result[0] = '\0';
     
     for (int i = 0; i < 13; i++) {
@@ -64,7 +64,7 @@ char* int_to_zeckendorf(unsigned int num) {
     int result_index = 0;
     
     
-    int* representation = calloc(fib_count, sizeof(int));
+    int* representation = malloc(sizeof(int) * fib_count);
     
     unsigned int remaining = num;
     for (int i = fib_count - 1; i >= 0; i--) {
@@ -112,7 +112,7 @@ char* int_to_base_lower(int num, int base) {
     }
     
     
-    int max_len = 32 + 1; 
+    int max_len = 33; 
     char* result = malloc(max_len);
     int index = 0;
     
@@ -168,7 +168,7 @@ char* int_to_base_upper(int num, int base) {
     }
     
     
-    int max_len = 32 + 1; 
+    int max_len = 34; 
     char* result = malloc(max_len);
     int index = 0;
     
@@ -355,7 +355,6 @@ char* str_to_decimal_upper(const char* str, int base) {
         
         
         if (result_num > (LLONG_MAX - digit) / base) {
-            
             result_num = LLONG_MAX;
             break;
         }
@@ -405,11 +404,7 @@ char* byte_to_binary_string(unsigned char byte) {
 
 char* int_to_memory_dump(int num) {
     
-    unsigned char* bytes = (unsigned char*)&num;
-    
-    
-    
-    
+    unsigned char* bytes = (unsigned char*)&num; 
     
     char* result = malloc(8 * 4 + 3 + 1);
     if (!result) return NULL;
@@ -769,6 +764,7 @@ int overfprintf(FILE* stream, const char* format, ...) {
     return result;
 }
 
+
 int oversprintf(char* str, const char* format, ...) {
     
     if(str == NULL || format == NULL)
@@ -788,15 +784,10 @@ int oversprintf(char* str, const char* format, ...) {
             p++;
             continue;
         }
-        
-        
         p++; 
-        
         if (*p == 'R') {
             p++; 
-            
             if (*p == 'o') {
-                
                 int num = va_arg(args, int);
                 char* roman = int_to_roman(num);
                 strcpy(dest, roman);
